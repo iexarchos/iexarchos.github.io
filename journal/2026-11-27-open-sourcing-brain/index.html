@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <!-- Head -->
+  <head>    <!-- Metadata, OpenGraph and Schema.org -->
+    
+
+    <!-- Standard metadata -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Ioannis  Exarchos | Open-Sourcing brain: A Second Brain Built from Agent CLIs</title>
+    <meta name="author" content="Ioannis  Exarchos" />
+    <meta name="description" content="Notes on brain, a git-based second brain shared by Claude Code and Codex, and on separating its design from the personal data it holds." />
+    <meta name="keywords" content="AI agents, second brain, Claude Code, Codex, Hindsight, knowledge graph, open source, privacy" />
+
+
+    <!-- Bootstrap & MDB -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha256-DF7Zhf293AJxJNTmh5zhoYYIMs2oXitRfBjY+9L//AY=" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/css/mdb.min.css" integrity="sha256-jpjYvU3G3N6nrrBwXJoVEYI/0zw8htfFnhT9ljN3JJw=" crossorigin="anonymous" />
+
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css" integrity="sha256-mUZM63G8m73Mcidfrv5E+Y61y7a12O5mW4ezU3bxqW4=" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.1/css/academicons.min.css" integrity="sha256-i1+4qU2G2860dGGIOJscdC30s9beBXjFfzjWLjBRsBg=" crossorigin="anonymous">
+    <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons">
+
+    <!-- Code Syntax Highlighting -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jwarby/jekyll-pygments-themes@master/github.css" media="none" id="highlight_theme_light" />
+
+    <!-- Styles -->
+    
+    <link rel="shortcut icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚛️</text></svg>">
+    
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <link rel="canonical" href="https://iexarchos.github.io/journal/2026-11-27-open-sourcing-brain/">
+    
+    <!-- Dark Mode -->
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jwarby/jekyll-pygments-themes@master/native.css" media="none" id="highlight_theme_dark" />
+
+    <script src="/assets/js/theme.js"></script>
+    <script src="/assets/js/dark_mode.js"></script>
+    
+
+  </head>
+
+  <!-- Body -->
+  <body class="fixed-top-nav ">
+
+    <!-- Header -->
+    <header>
+
+      <!-- Nav Bar -->
+      <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top">
+        <div class="container">
+          <a class="navbar-brand title font-weight-lighter" href="https://iexarchos.github.io/"><span class="font-weight-bold">Ioannis</span>   Exarchos</a>
+          <!-- Navbar Toggle -->
+          <button class="navbar-toggler collapsed ml-auto" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar top-bar"></span>
+            <span class="icon-bar middle-bar"></span>
+            <span class="icon-bar bottom-bar"></span>
+          </button>
+
+          <div class="collapse navbar-collapse text-right" id="navbarNav">
+            <ul class="navbar-nav ml-auto flex-nowrap">
+
+              <!-- About -->
+              <li class="nav-item ">
+                <a class="nav-link" href="/">about</a>
+              </li>
+              
+
+              <!-- Other pages -->
+              <li class="nav-item ">
+                <a class="nav-link" href="/cv/">cv</a>
+              </li>
+              <li class="nav-item ">
+                <a class="nav-link" href="/journal/">journal</a>
+              </li>
+              <li class="nav-item ">
+                <a class="nav-link" href="/news/">news</a>
+              </li>
+              <li class="nav-item ">
+                <a class="nav-link" href="/publications/">publications</a>
+              </li>
+              <li class="nav-item ">
+                <a class="nav-link" href="/research/">selected research</a>
+              </li>
+
+              <!-- Toogle theme mode -->
+              <div class="toggle-container">
+                <a id="light-toggle">
+                  <i class="fas fa-moon"></i>
+                  <i class="fas fa-sun"></i>
+                </a>
+              </div>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Content -->
+    <div class="container mt-5">
+      <!-- _layouts/post.html -->
+<!-- Page/Post style -->
+<style type="text/css">
+  .post .post-header {
+  text-align: center;
+  margin-bottom: 0;
+}
+
+.post .post-title {
+  margin: 0 0 0.35rem;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  line-height: 1.15;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.post .post-meta,
+.post .post-tags {
+  display: none;
+}
+
+.post-content {
+  margin: 0 5%;
+  font-size: 1.06rem;
+  line-height: 1.85;
+}
+
+.post-content .hed-rule {
+  width: 50%;
+  margin: 0.75rem auto 1rem;
+  border: 0;
+  border-top: 1px solid #111;
+}
+
+.post-content .subhed {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.2rem, 2.6vw, 1.45rem);
+  line-height: 1.35;
+  text-align: center;
+  color: #707070;
+}
+
+.post-content .byline {
+  margin: 0 0 1.4rem;
+  font-size: 1rem;
+  font-weight: 400;
+  text-align: center;
+}
+
+.post-content .featured-image-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.post-content .featured-image {
+  display: inline-block;
+  max-width: 70%;
+  margin: 0;
+  text-align: center;
+}
+
+.post-content .featured-image img {
+  width: 100%;
+  height: auto;
+}
+
+.post-content .featured-image figcaption {
+  margin-top: 0.45rem;
+  font-size: 0.92rem;
+  text-align: right;
+  color: #666;
+}
+
+.post-content .share-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0.4rem 0 1.7rem;
+}
+
+.post-content .share-btn {
+  display: inline-block;
+  padding: 0.38rem 0.7rem;
+  border: 1px solid #bbb;
+  border-radius: 5px;
+  background: #fff;
+  color: #222;
+  font-size: 0.9rem;
+  line-height: 1.1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.post-content .share-btn:hover {
+  background: #f3f3f3;
+  border-color: #999;
+}
+
+.post-content p,
+.post-content li {
+  margin: 0 0 1.2rem;
+  text-align: justify;
+  text-justify: inter-word;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.post-content h2 {
+  margin-top: 2rem;
+  margin-bottom: 0.85rem;
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+  line-height: 1.35;
+  text-align: left;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+.post-content blockquote {
+  margin: 0 0 1.2rem;
+  padding: 0.8rem 1rem;
+  border-left: 3px solid #333;
+  background: #f7f7f7;
+}
+
+.post-content blockquote p {
+  margin: 0;
+  font-style: italic;
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+html[data-theme='dark'] .post-content blockquote {
+  border-left-color: rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+html[data-theme='dark'] .post-content blockquote p {
+  color: var(--global-text-color);
+}
+
+.post-content a {
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.12em;
+}
+
+.post-content .footnotes {
+  margin-top: 2.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(127, 127, 127, 0.25);
+}
+
+.post-content .footnotes p {
+  margin-bottom: 0.6rem;
+}
+
+@media (max-width: 767px) {
+  .post-content {
+    margin: 0 2%;
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+  .post .post-title {
+    font-size: clamp(1.7rem, 8vw, 2.25rem);
+  }
+
+  .post-content .hed-rule {
+    width: 80%;
+  }
+
+  .post-content .featured-image {
+    max-width: 100%;
+  }
+
+  .post-content .share-row {
+    justify-content: flex-start;
+  }
+
+  .post-content h2 {
+    font-size: clamp(1.15rem, 5.3vw, 1.35rem);
+    margin-top: 1.7rem;
+  }
+}
+
+</style>
+
+
+<div class="post">
+
+  <header class="post-header">
+    <h1 class="post-title">Open-Sourcing brain: A Second Brain Built from Agent CLIs</h1>
+    <p class="post-meta">November 27, 2026• Ioannis Exarchos</p>
+    <p class="post-tags">
+      <i class="fas fa-calendar fa-sm"></i> 2026
+        ·  
+        <i class="fas fa-hashtag fa-sm"></i> AI  
+          <i class="fas fa-hashtag fa-sm"></i> agents  
+          <i class="fas fa-hashtag fa-sm"></i> tools  
+          <i class="fas fa-hashtag fa-sm"></i> open source  
+          
+
+    </p>
+  </header>
+
+  <article class="post-content">
+    <hr class="hed-rule">
+
+<h2 class="subhed">How I split a personal AI system into a public engine and a private memory</h2>
+
+<h3 class="byline">Ioannis Exarchos, Journal Entry | November 27, 2026</h3>
+
+<div class="share-row" aria-label="Share this article">
+  
+  <a class="share-btn" href="#disqus_thread">Comment</a>
+  
+  <a class="share-btn" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fiexarchos.github.io%2Fjournal%2F2026-11-27-open-sourcing-brain%2F&amp;text=Open-Sourcing+brain%3A+A+Second+Brain+Built+from+Agent+CLIs" target="_blank" rel="noopener noreferrer noopener noreferrer">Share on X</a>
+  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fiexarchos.github.io%2Fjournal%2F2026-11-27-open-sourcing-brain%2F" target="_blank" rel="noopener noreferrer noopener noreferrer">Share on LinkedIn</a>
+  <a class="share-btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fiexarchos.github.io%2Fjournal%2F2026-11-27-open-sourcing-brain%2F" target="_blank" rel="noopener noreferrer noopener noreferrer">Share on Facebook</a>
+  <button class="share-btn" id="copy-link-btn" type="button">Copy Link</button>
+</div>
+<script>
+  (function () {
+    var btn = document.getElementById("copy-link-btn");
+    if (!btn) return;
+    var url = "https://iexarchos.github.io/journal/2026-11-27-open-sourcing-brain/";
+    btn.addEventListener("click", function () {
+      if (!navigator.clipboard) {
+        window.prompt("Copy this link:", url);
+        return;
+      }
+      navigator.clipboard.writeText(url).then(function () {
+        var original = btn.textContent;
+        btn.textContent = "Copied";
+        setTimeout(function () { btn.textContent = original; }, 1200);
+      }, function () {
+        window.prompt("Copy this link:", url);
+      });
+    });
+  })();
+</script>
+
+<p>Over the past few weeks I have been building <strong>brain</strong>: a personal AI workspace that several agents share, running on a small always-on Linux server. Today I made its engine public at <a href="https://github.com/iexarchos/brain" target="_blank" rel="noopener noreferrer">github.com/iexarchos/brain</a>.</p>
+
+<h2 id="what-it-is">What it is</h2>
+
+<p>At its core, brain is a folder of plain Markdown notes in git: one note per project, person, organization or topic, linked with wikilinks. Any agent CLI (Claude Code, Codex, and others) works in the same directory and reads the same instructions file, so switching models means running a different command, not migrating a memory.</p>
+
+<p>Around the notes sit a few pieces that make it useful day to day:</p>
+
+<ul>
+  <li>
+<strong>A memory index.</strong> <a href="https://github.com/vectorize-io/hindsight" target="_blank" rel="noopener noreferrer">Hindsight</a> runs locally and turns past sessions into facts that are recalled at the start of every new one. It is a derived index: the notes stay the source of truth, and the index can be rebuilt from them.</li>
+  <li>
+<strong>A nightly reflect job.</strong> Each night an agent folds new facts from the day’s sessions into the notes and opens a pull request. Nothing automated reaches the notes without my review.</li>
+  <li>
+<strong>A multi-model council.</strong> For decisions that deserve a second opinion, the same question goes to two models independently, and a third call merges the answers, with a claim-by-claim agreement table. When the models disagree, I know to be careful.</li>
+  <li>
+<strong>Phone access over Signal.</strong> A small bridge lets me message the system from my phone, end-to-end encrypted.</li>
+</ul>
+
+<p>Everything runs through subscription CLIs rather than pay-per-token APIs, on a host with 1 GB of RAM.</p>
+
+<h2 id="the-hard-part-sharing-the-design-without-the-data">The hard part: sharing the design without the data</h2>
+
+<p>A personal system is, by definition, full of personal data. I wanted to share the design without sharing myself, so I split it into two repositories:</p>
+
+<ul>
+  <li>
+<strong>The engine</strong> (public): scripts, prompts, skills, service files and documentation.</li>
+  <li>
+<strong>The data</strong> (private): the notes, archived answers, memory backups, and a small file of personal settings.</li>
+</ul>
+
+<p>The data repository is checked out inside the engine’s folder, and git ignores it there. The useful consequence is that <em>the file you touch decides where a change goes</em>: a new fact is committed to the private repository, a fix to a script to the public one. There is no filtering or mirroring step to get wrong.</p>
+
+<p>The design alone doesn’t stop an agent from writing my name into a public commit, so the engine has a guard: commit and push hooks check every change, message and author against a private list of identifying strings, plus common secret formats, and block anything that matches. The list itself lives in the private repository, so it can’t leak either.</p>
+
+<h2 id="try-it">Try it</h2>
+
+<p>The repository includes a skeleton for the private half and a script that sets it up for a new owner. If you build something with it, or have ideas for the memory design, I’d be glad to hear about it.</p>
+
+  </article><div id="disqus_thread"></div>
+    <script type="text/javascript">
+      var disqus_config = function () {
+        this.page.url = 'https://iexarchos.github.io/journal/2026-11-27-open-sourcing-brain/';
+        this.page.identifier = '/journal/2026-11-27-open-sourcing-brain/';
+        this.page.title = "Open-Sourcing brain: A Second Brain Built from Agent CLIs";
+      };
+
+      (function() {
+        var thread = document.getElementById('disqus_thread');
+        var dsq = document.createElement('script');
+        dsq.type = 'text/javascript';
+        dsq.async = true;
+        dsq.src = 'https://yannisexarchos.disqus.com/embed.js';
+        dsq.setAttribute('data-timestamp', +new Date());
+        dsq.onerror = function() {
+          if (thread) {
+            thread.innerHTML = '<p>Comments are temporarily unavailable.</p>';
+          }
+        };
+        (document.head || document.body).appendChild(dsq);
+
+        window.setTimeout(function() {
+          if (!thread) return;
+          var msg = (thread.textContent || '').toLowerCase();
+          if (msg.indexOf('unable to load disqus') !== -1) {
+            thread.innerHTML = '<p>Comments are temporarily unavailable.</p>';
+          }
+        }, 4000);
+      })();
+    </script>
+    <noscript>Please enable JavaScript to view the <a href="http://disqus.com/?ref_noscript" target="_blank" rel="noopener noreferrer">comments powered by Disqus.</a>
+</noscript>
+
+</div>
+
+    </div>
+
+    <!-- Footer -->    
+    <footer class="fixed-bottom">
+      <div class="container mt-0">
+        © Copyright 2026 Ioannis  Exarchos. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="noopener noreferrer">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" target="_blank" rel="noopener noreferrer">al-folio</a> theme. Adapted by <a href="https://github.com/aexarch" target="_blank" rel="noopener noreferrer">aexarch</a>. Hosted by <a href="https://pages.github.com/" target="_blank" rel="noopener noreferrer">GitHub Pages</a>.
+
+      </div>
+    </footer>
+
+    <!-- JavaScripts -->
+    <!-- jQuery -->
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+
+    <!-- Bootsrap & MDB scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.2/dist/umd/popper.min.js" integrity="sha256-l/1pMF/+J4TThfgARS6KwWrk/egwuVvhRzfLAMQ6Ds4=" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/js/bootstrap.min.js" integrity="sha256-SyTu6CwrfOhaznYZPoolVw2rxoY7lKYKQvqbtqN93HI=" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/js/mdb.min.js" integrity="sha256-NdbiivsvWt7VYCt6hYNT3h/th9vSTL4EDWeGs5SN3DA=" crossorigin="anonymous"></script>
+
+    <!-- Masonry & imagesLoaded -->
+  <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@4/imagesloaded.pkgd.min.js"></script>
+  <script defer src="/assets/js/masonry.js" type="text/javascript"></script>
+    
+  <!-- Medium Zoom JS -->
+  <script src="https://cdn.jsdelivr.net/npm/medium-zoom@1.0.6/dist/medium-zoom.min.js" integrity="sha256-EdPgYcPk/IIrw7FYeuJQexva49pVRZNmt3LculEr7zM=" crossorigin="anonymous"></script>
+  <script src="/assets/js/zoom.js"></script><!-- Load Common JS -->
+  <script src="/assets/js/common.js"></script>
+
+    <!-- MathJax -->
+  <script type="text/javascript">
+    window.MathJax = {
+      tex: {
+        tags: 'ams'
+      }
+    };
+  </script>
+  <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.0/es5/tex-mml-chtml.js"></script>
+  <script defer src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+
+    
+  </body>
+</html>
+
